@@ -1,5 +1,18 @@
 # Serverless RAG on AWS
 
+**🚀 Live demo: [amit-serverless-rag.streamlit.app](https://amit-serverless-rag.streamlit.app)** 
+Free hosted demo of the same pipeline (local storage, local embeddings, Groq LLM). The AWS version deploys with `./deploy.sh`.
+
+<details><summary>Run the demo yourself</summary>
+
+Deploy `demo/streamlit_app.py` on [Streamlit Community Cloud](https://share.streamlit.io) (Python 3.12) and add a free [Groq API key](https://console.groq.com/keys) to the app's secrets:
+
+```toml
+GROQ_API_KEY = "gsk_..."
+```
+Locally: `GROQ_API_KEY=gsk_... streamlit run demo/streamlit_app.py`. Without a key the demo runs in an offline mode.
+</details>
+
 A document question-answering service built on **AWS Lambda, API Gateway, S3, DynamoDB and Amazon Bedrock**, deployed with **Terraform**.
 Upload a PDF or Markdown file to S3 and it is indexed automatically. Ask a question over HTTP and get an answer grounded in your documents, with citations.
 Every query is logged, and an analytics API reports latency, retrieval quality, and the questions your documents can't answer yet.
