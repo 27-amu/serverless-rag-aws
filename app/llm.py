@@ -108,6 +108,25 @@ class FakeProvider:
         return "Based on the documents [1]: " + context[:200]
 
 
+class GroqProvider:
+    """Free hosted demo: Groq for answers, local fastembed model for embeddings."""
+
+    def __init__(self, settings: Settings):
+        from app.free_providers import LocalEmbedder
+
+        self.s = settings
+        self.embedder = LocalEmbedder()
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        return self.embedder.embed(texts)
+
+    def generate(self, system: str, prompt: str) -> str:
+        from app.free_providers import groq_chat
+
+        return groq_chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                         self.s.groq_api_key, self.s.groq_model)
+
+
 def get_provider(settings: Settings | None = None) -> Provider:
     settings = settings or get_settings()
     name = settings.llm_provider.lower()
@@ -115,6 +134,8 @@ def get_provider(settings: Settings | None = None) -> Provider:
         return BedrockProvider(settings)
     if name == "ollama":
         return OllamaProvider(settings)
+    if name == "groq":
+        return GroqProvider(settings)
     if name == "fake":
         return FakeProvider()
     raise ValueError(f"Unknown LLM_PROVIDER: {settings.llm_provider}")

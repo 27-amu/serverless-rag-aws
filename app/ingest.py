@@ -42,10 +42,10 @@ def ingest_document(
     return len(chunks)
 
 
-def ingest_all(settings: Settings | None = None) -> dict[str, int]:
+def ingest_all(settings: Settings | None = None, provider: Provider | None = None) -> dict[str, int]:
     """Re-index every document under the docs prefix (useful for local runs and rebuilds)."""
     settings = settings or get_settings()
-    storage, provider = get_storage(settings), get_provider(settings)
+    storage, provider = get_storage(settings), provider or get_provider(settings)
     index = VectorIndex()
     counts = {}
     for key in storage.list(settings.docs_prefix):

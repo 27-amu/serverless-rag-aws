@@ -27,8 +27,13 @@ class Settings:
     analytics_table: str = field(default_factory=lambda: _env("ANALYTICS_TABLE", ""))
     analytics_ttl_days: int = field(default_factory=lambda: int(_env("ANALYTICS_TTL_DAYS", "30")))
 
-    # Model provider: "bedrock", "ollama" or "fake" (deterministic, for tests)
-    llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "ollama"))
+    # Model provider: "bedrock", "ollama", "groq" (free hosted demo) or "fake" (deterministic, for tests).
+    # Defaults to groq when a GROQ_API_KEY is present.
+    llm_provider: str = field(
+        default_factory=lambda: _env("LLM_PROVIDER", "groq" if os.environ.get("GROQ_API_KEY") else "ollama")
+    )
+    groq_api_key: str = field(default_factory=lambda: _env("GROQ_API_KEY", ""))
+    groq_model: str = field(default_factory=lambda: _env("GROQ_MODEL", "llama-3.3-70b-versatile"))
     aws_region: str = field(default_factory=lambda: _env("AWS_REGION", "us-east-1"))
     bedrock_embed_model: str = field(
         default_factory=lambda: _env("BEDROCK_EMBED_MODEL", "amazon.titan-embed-text-v2:0")
